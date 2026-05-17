@@ -1,0 +1,87 @@
+LLM을 제대로 이해하려면 단순히 트랜스포머 논문 하나만 보는 것보다, 그 전후 맥락을 이루는 논문들을 순서대로 따라가는 게 훨씬 도움이 됩니다. 아래는 제가 추천하는 읽기 경로입니다.
+
+## 1. 트랜스포머 이전 — 기반이 되는 아이디어
+
+- **Word2Vec** (Mikolov et al., 2013) — 단어를 벡터로 표현한다는 발상의 출발점
+ https://arxiv.org/abs/1301.3781
+- **Sequence to Sequence Learning with Neural Networks** (Sutskever et al., 2014) — 인코더-디코더 구조
+ https://arxiv.org/abs/1409.3215
+- **Neural Machine Translation by Jointly Learning to Align and Translate** (Bahdanau et al., 2014) — 어텐션 메커니즘의 원형
+ https://arxiv.org/abs/1409.0473
+
+## 2. 트랜스포머의 탄생
+
+- **Attention Is All You Need** (Vaswani et al., 2017) — 그 유명한 트랜스포머 원 논문. 여러 번 반복해서 읽을 가치가 있음
+ https://arxiv.org/abs/1706.03762
+- **Layer Normalization** (Ba et al., 2016) — 트랜스포머 내부 구성 요소 이해에 필요
+ https://arxiv.org/abs/1607.06450
+
+## 3. 사전학습 패러다임의 시작 (BERT vs GPT 계열의 분기점)
+
+- **GPT-1: Improving Language Understanding by Generative Pre-Training** (Radford et al., 2018) — 디코더-온리 구조의 시작
+ https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+- **BERT** (Devlin et al., 2018) — 인코더-온리 MLM 방식
+ https://arxiv.org/abs/1810.04805
+- **GPT-2: Language Models are Unsupervised Multitask Learners** (Radford et al., 2019)
+ https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+- **GPT-3: Language Models are Few-Shot Learners** (Brown et al., 2020) — in-context learning의 발견
+ https://arxiv.org/abs/2005.14165
+
+## 4. 스케일링과 학습 법칙
+
+- **Scaling Laws for Neural Language Models** (Kaplan et al., 2020)
+ https://arxiv.org/abs/2001.08361
+- **Training Compute-Optimal Large Language Models (Chinchilla)** (Hoffmann et al., 2022) — 모델 크기 vs 데이터 양의 최적 비율
+ https://arxiv.org/abs/2203.15556
+
+## 5. 정렬(Alignment)과 RLHF
+
+- **InstructGPT: Training language models to follow instructions with human feedback** (Ouyang et al., 2022) — ChatGPT의 직접적 기반
+ https://arxiv.org/abs/2203.02155
+- **Constitutional AI** (Bai et al., 2022) — Anthropic의 정렬 접근법
+ https://arxiv.org/abs/2212.08073
+- **Direct Preference Optimization (DPO)** (Rafailov et al., 2023) — RLHF의 대안
+ https://arxiv.org/abs/2305.18290
+
+## 6. 현대 오픈 모델들의 아키텍처 논문
+
+- **LLaMA** (Touvron et al., 2023)
+ https://arxiv.org/abs/2302.13971
+- **Llama 2** (Touvron et al., 2023)
+ https://arxiv.org/abs/2307.09288
+- **Llama 3 Herd of Models** (Grattafiori et al., 2024) — 최신 Llama 기술 보고서
+ https://arxiv.org/abs/2407.21783
+- **Gemma** (Gemma Team, 2024)
+ https://arxiv.org/abs/2403.08295
+- **Gemma 2**
+ https://arxiv.org/abs/2408.00118
+- **Mistral 7B** (Jiang et al., 2023) — sliding window attention 등
+ https://arxiv.org/abs/2310.06825
+- **Mixtral of Experts** (Jiang et al., 2024) — MoE 구조
+ https://arxiv.org/abs/2401.04088
+
+## 7. 현대 트랜스포머의 핵심 구성 요소 (Llama/Gemma의 부품들)
+
+- **RoPE: RoFormer** (Su et al., 2021) — Rotary Positional Embedding
+ https://arxiv.org/abs/2104.09864
+- **RMSNorm** (Zhang & Sennrich, 2019)
+ https://arxiv.org/abs/1910.07467
+- **GLU Variants Improve Transformer (SwiGLU)** (Shazeer, 2020)
+ https://arxiv.org/abs/2002.05202
+- **GQA: Grouped-Query Attention** (Ainslie et al., 2023)
+ https://arxiv.org/abs/2305.13245
+- **FlashAttention** (Dao et al., 2022) — 실제 학습/추론 효율의 핵심
+ https://arxiv.org/abs/2205.14135
+
+## 8. 추론 능력과 에이전트성
+
+- **Chain-of-Thought Prompting** (Wei et al., 2022)
+ https://arxiv.org/abs/2201.11903
+- **Emergent Abilities of Large Language Models** (Wei et al., 2022)
+ https://arxiv.org/abs/2206.07682
+
+---
+
+**추천 순서**: 시간이 많지 않다면 Attention Is All You Need → GPT-1/2/3 → InstructGPT → Chinchilla → LLaMA → Llama 3 보고서 순으로 읽는 것이 가장 효율적입니다. Llama 3 기술 보고서는 RoPE, RMSNorm, SwiGLU, GQA 같은 부품들이 실제로 어떻게 조립되는지 한 문서에서 볼 수 있어서 특히 좋은 "현대 LLM 교과서" 역할을 합니다.
+
+혹시 특정 주제(예: MoE, 긴 컨텍스트, 멀티모달, 추론 최적화 등)를 더 깊게 파고 싶으시면 그 분야에 맞는 논문들도 추가로 추천드릴 수 있습니다.
